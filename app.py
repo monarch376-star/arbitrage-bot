@@ -77,14 +77,14 @@ async def get_prices():
                         pass
         
         # ---- Bitget ----
-        data = await fetch_json(session, "https://api.bitget.com/api/v2/mix/market/tickers?productType=umcbl")
+        data = await fetch_json(session, "https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES")
         if data and data.get('code') == '00000':
             for item in data['data']:
                 symbol = item['symbol']
                 if symbol.endswith('USDT'):
                     coin = symbol.replace('USDT', '')
                     try:
-                        prices[f"bitget_{coin}"] = float(item['last'])
+                        prices[f"bitget_{coin}"] = float(item['lastPr'])
                     except (ValueError, TypeError):
                         pass
         
